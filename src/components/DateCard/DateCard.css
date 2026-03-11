@@ -22,7 +22,7 @@
 }
 
 .randomBtn {
-  background-color: #843ea2;
+  background-color: var(--main-button-color);
   color: white;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .image-area {
-  width: 140px;
+  width: 130px;
   height: 130px;
   border: 1px dashed #fff;
   border-radius: 20px;
@@ -40,6 +40,7 @@
   align-items: center;
   justify-content: center;
   margin: 30px 10px 10px 10px;
+  overflow: hidden;
 }
 
 .image-area img {
@@ -51,4 +52,51 @@
 .day-text {
   font-size: 24px;
   color: #fff;
+}
+
+
+
+
+
+
+
+.calendar-img {
+  animation: none;
+}
+
+.calendar-img.exit {
+  animation: tearOut 0.5s ease-in forwards;
+}
+
+.day-text {
+  animation: revealDay 0.3s ease-out forwards;
+}
+
+@keyframes tearOut {
+  0% {
+    transform: rotate(0deg) translateY(0);
+    opacity: 1;
+  }
+  30% {
+    transform: rotate(-8deg) translateY(-10px);
+  }
+  60% {
+    transform: rotate(15deg) translateY(-40px) translateX(30px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: rotate(25deg) translateY(-120px) translateX(80px);
+    opacity: 0;
+  }
+}
+
+@keyframes revealDay {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

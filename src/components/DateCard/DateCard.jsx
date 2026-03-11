@@ -2,11 +2,23 @@ import React, { useState } from 'react';
 import './DateCard.css';
 import { getRandomDate, getDayOfWeek } from '../../utils/dateUtils';
 import { POLISH_MONTHS, POLISH_DAYS } from '../../utils/constants';
+import calendarImg from '../../img/calendar.png';
 
 export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, selectedPack, handlePackChange }) {
   const [date, setDate] = useState(null);
+  const [dateInfo, setDateInfo] = useState("[data]");
   const [revealed, setRevealed] = useState(false);
   const [imageIndex, setImageIndex] = useState(1);
+
+  function handleAlert() {
+    setDateInfo("Wylosuj datę!")
+
+    setTimeout(() => {
+      setDateInfo("[data]")
+    }, 2000); 
+  }
+
+
 
   const handleRandom = () => {
     const newDate = getRandomDate(minYear, maxYear);
@@ -16,11 +28,19 @@ export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, 
      onResetCalendar?.();
   };
 
+  const [exiting, setExiting] = useState(false);
+
   const handleReveal = () => {
-    const dayOfWeek = getDayOfWeek(date);
-    setRevealed(true);
-    if (onReveal) {
-      onReveal({ date, dayOfWeek });
+    if (!date) {
+      handleAlert();
+    } else {
+      setExiting(true);
+      setTimeout(() => {
+        const dayOfWeek = getDayOfWeek(date);
+        setRevealed(true);
+        setExiting(false);
+        if (onReveal) onReveal({ date, dayOfWeek });
+      }, 600);
     }
   };
 
@@ -29,7 +49,7 @@ export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, 
       <p className="date-text">
         {date
           ? `${date.day} ${POLISH_MONTHS[date.month].name} ${date.year}`
-          : '[data]'}
+          : dateInfo}
       </p>
 
       <button className="randomBtn" onClick={handleRandom}>
@@ -38,13 +58,17 @@ export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, 
 
       <div className="image-area">
         {!revealed ? (
-          <img src={`/img/${selectedPack}/${selectedPack}${imageIndex}.jpg`} alt="?" />
+          <img
+            className={exiting ? 'calendar-img exit' : 'calendar-img'}
+            src={calendarImg}
+            alt="?"
+          />
         ) : (
           <p className="day-text">{POLISH_DAYS[getDayOfWeek(date)]}</p>
         )}
       </div>
 
-      <button className="showBtn" onClick={handleReveal} disabled={!date}>
+      <button className="showBtn" onClick={handleReveal}>
         Odkryj
       </button>
     </div>

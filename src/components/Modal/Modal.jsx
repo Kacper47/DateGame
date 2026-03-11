@@ -74,15 +74,8 @@ export default function Modal({
               value={questionCount}
               onChange={(e) => setQuestionCount(parseInt(e.target.value))}
             />
-          </div>
-          : <div className="selectPack">
-           <label htmlFor="imagePack">Zdjęcia zakrywające:</label>
-           <select id="imagePack" name="imagePack" value={selectedPack} onChange={handlePackChange}>
-             <option value="Znaki-zapytania">Znaki-zapytania</option>
-             <option value="Pieski">Pieski</option>
-             {/* Możemy dodać kolejne paczki */}
-           </select>
-          </div>
+          </div> 
+          : null
         }
         {error && <p className="error">{error}</p>}
         <button className="saveBtn" onClick={handleSave}>

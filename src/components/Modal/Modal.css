@@ -9,14 +9,13 @@
   justify-content: center;
   align-items: center;
   z-index: 100;
+  overflow: hidden;
 }
 
 .modal-content {
   background: #333;
   padding: 20px;
   border-radius: 10px;
-  width: 80%;
-  max-width: 400px;
   color: white;
   text-align: center;
   margin: 20px;

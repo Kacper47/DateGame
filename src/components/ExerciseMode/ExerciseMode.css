@@ -2,14 +2,13 @@
   position: relative;
   text-align: center;
   height: 100%;
-  overflow: hidden;
 }
 
 .exit-btn {
   position: absolute;
   top: 15px;
   left: 15px;
-  background: #666;
+  background: var(--main-background-color);
   color: white;
   border: none;
   padding: 8px 15px;

@@ -1,8 +1,84 @@
-# React + Vite
+# 📅 DateGame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**DateGame** is an interactive browser game designed to train memory, focus, and logical thinking. The player is asked to identify the day of the week based on a randomly generated date. It's a simple but effective mental exercise — a great brain warm-up for both educational and recreational purposes.
 
-Currently, two official plugins are available:
+There are many techniques for recognizing the day of the week from a date — for example, if you memorize a few years' worth of day patterns, the cycle repeats every 28 years, or even every 11 years (if you account for leap years carefully). You can also calculate it mathematically or associate dates with personal memories. DateGame is the place to test and sharpen these skills.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 **Demo:** [Launch the app](https://684815c6a6c926ed8c01574d--fancy-capybara-aa2078.netlify.app/)
+
+---
+
+## 🚀 Running locally
+
+```bash
+git clone https://github.com/Kacper47/DateGame
+cd DateGame
+npm install
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
+
+---
+
+## Technology
+
+The project was built using the **React** library (with JavaScript) and the **Vite** build tool, enabling the creation of modern, component-based web applications.
+
+React provides:
+- efficient application state management,
+- dynamic UI updates,
+- greater modularity — components created once can be reused multiple times with different data.
+
+---
+
+## Game Modes
+
+![alt text](src/readme/image.png)
+
+### Training
+The player practices identifying the day of the week on their own. They draw a date, think it over, and then reveal the answer. After revealing, the day of the week is shown along with a full calendar displaying the layout of days for the drawn month and year.
+
+![alt text](src/readme/image-2.png)
+![alt text](src/readme/image-3.png)
+
+### Timed Mode
+The player answers a series of questions against the clock. Each incorrect answer adds a **+10 second** penalty. At the end, the total elapsed time is displayed.
+
+![alt text](src/readme/image-6.png)
+![alt text](src/readme/image-7.png)
+![alt text](src/readme/image-8.png)
+
+---
+
+## Options
+
+Both modes include a settings panel where you can configure:
+- **Year range** – the range of dates from which questions are drawn (1–2100),
+
+![alt text](src/readme/image-4.png)
+
+- **Number of dates** *(timed mode)* – number of questions per game (1–20),
+
+![alt text](src/readme/image-5.png)
+
+---
+
+## Algorithms
+
+### `getRandomDate(minYear, maxYear)`
+Draws a valid calendar date from the given year range. Accounts for:
+- varying month lengths,
+- leap years (February with 29 days).
+
+### `getDayOfWeek({ day, month, year })`
+Determines the day of the week based on a date. Uses a system of **"pushes"** — offsets assigned to each month relative to a base year (year 0, August = Monday).
+
+Final formula:
+```
+(day + POLISH_MONTHS[month].push + pushDayYear + 6) % 7
+```
+
+Where `pushDayYear` accounts for the yearly offset and a correction for leap years (the double shift only occurs after February).
+
+All logic is implemented **locally** — no external API calls required, ensuring instant results.
