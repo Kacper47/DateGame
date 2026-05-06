@@ -1,11 +1,11 @@
-import { POLISH_MONTHS } from './constants';
+import { ENGLISH_MONTHS } from './constants';
 
 export function getRandomDate(minYear, maxYear) {
   const year = Math.floor(Math.random() * (maxYear - minYear + 1)) + minYear;
   const month = Math.floor(Math.random() * 12) + 1;
 
   let maxDays;
-  const pushDiff = (POLISH_MONTHS[month + 1]?.push || 0) - POLISH_MONTHS[month].push;
+  const pushDiff = (ENGLISH_MONTHS[month + 1]?.push || 0) - ENGLISH_MONTHS[month].push;
 
   if (Math.abs(pushDiff) === 3) maxDays = 31;
   else if (Math.abs(pushDiff) === 2) maxDays = 30;
@@ -22,7 +22,7 @@ export function getDayOfWeek({ day, month, year }) {
   if (year % 4 === 0 && (month === 1 || month === 2)) {
     pushDayYear--;
   }
-  return (day + POLISH_MONTHS[month].push + pushDayYear + 6) % 7;
+  return (day + ENGLISH_MONTHS[month].push + pushDayYear + 6) % 7;
 }
 
 

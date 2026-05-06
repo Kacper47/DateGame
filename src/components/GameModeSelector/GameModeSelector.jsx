@@ -1,13 +1,13 @@
 import React from 'react';
 import './GameModeSelector.css';
 
-export default function GameModeSelector({ onSelect }) {
+export default function GameModeSelector({ onSelect, t }) {
   return (
     <div className="mode-selector">
-      <h1>Witaj w DateGame! 📅</h1>
-      <h2>Wybierz tryb gry</h2>
-      <button onClick={() => onSelect('exercise')}>Trening</button>
-      <button onClick={() => onSelect('timed')}>Gra z czasem</button>
+      <h1>{t.welcome}</h1>
+      <h2>{t.chooseMode}</h2>
+      <button onClick={() => onSelect('exercise')}>{t.training}</button>
+      <button onClick={() => onSelect('timed')}>{t.timedGame}</button>
     </div>
   );
 }

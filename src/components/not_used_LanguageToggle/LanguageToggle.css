@@ -1,10 +1,11 @@
 .language-switch {
   position: absolute;
   top: 15px;
-  right: 15px;
+  right: 65px;
   display: inline-block;
   width: 80px;
   height: 34px;
+  z-index: 10;
 }
 
 .language-switch input {
@@ -20,7 +21,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: red;
+  background-color: #3b4c5c;
   transition: .4s;
   border-radius: 34px;
   display: flex;

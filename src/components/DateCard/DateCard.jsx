@@ -1,59 +1,80 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './DateCard.css';
 import { getRandomDate, getDayOfWeek } from '../../utils/dateUtils';
-import { POLISH_MONTHS, POLISH_DAYS } from '../../utils/constants';
+import {
+  ENGLISH_DAYS,
+  ENGLISH_MONTHS,
+  POLISH_DAYS,
+  POLISH_MONTHS,
+} from '../../utils/constants';
 import calendarImg from '../../img/calendar.png';
 
-export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, selectedPack, handlePackChange }) {
+export default function DateCard({
+  minYear,
+  maxYear,
+  onReveal,
+  onResetCalendar,
+  language,
+  t,
+}) {
   const [date, setDate] = useState(null);
-  const [dateInfo, setDateInfo] = useState("[data]");
+  const [dateInfo, setDateInfo] = useState(t.datePlaceholder);
   const [revealed, setRevealed] = useState(false);
-  const [imageIndex, setImageIndex] = useState(1);
+  const [exiting, setExiting] = useState(false);
+
+  const months = language === 'PL' ? POLISH_MONTHS : ENGLISH_MONTHS;
+  const days = language === 'PL' ? POLISH_DAYS : ENGLISH_DAYS;
+
+  useEffect(() => {
+    if (!date) {
+      setDateInfo(t.datePlaceholder);
+    }
+  }, [date, t.datePlaceholder]);
 
   function handleAlert() {
-    setDateInfo("Wylosuj datę!")
+    setDateInfo(t.drawDateFirst);
 
     setTimeout(() => {
-      setDateInfo("[data]")
-    }, 2000); 
+      setDateInfo(t.datePlaceholder);
+    }, 2000);
   }
-
-
 
   const handleRandom = () => {
     const newDate = getRandomDate(minYear, maxYear);
     setDate(newDate);
-    setImageIndex(Math.floor(Math.random() * 6) + 1);
+    setDateInfo(t.datePlaceholder);
     setRevealed(false);
-     onResetCalendar?.();
+    onResetCalendar?.();
   };
-
-  const [exiting, setExiting] = useState(false);
 
   const handleReveal = () => {
     if (!date) {
       handleAlert();
-    } else {
-      setExiting(true);
-      setTimeout(() => {
-        const dayOfWeek = getDayOfWeek(date);
-        setRevealed(true);
-        setExiting(false);
-        if (onReveal) onReveal({ date, dayOfWeek });
-      }, 600);
+      return;
     }
+
+    setExiting(true);
+    setTimeout(() => {
+      const dayOfWeek = getDayOfWeek(date);
+      setRevealed(true);
+      setExiting(false);
+      onReveal?.({ date, dayOfWeek });
+    }, 600);
   };
 
   return (
     <div className="date-card">
       <p className="date-text">
         {date
-          ? `${date.day} ${POLISH_MONTHS[date.month].name} ${date.year}`
+          ? `${date.day} ${months[date.month].name} ${date.year}`
           : dateInfo}
       </p>
 
-      <button className="randomBtn" onClick={handleRandom}>
-        Losuj datę
+      <button
+        className="randomBtn"
+        onClick={handleRandom}
+      >
+        {t.randomDate}
       </button>
 
       <div className="image-area">
@@ -61,15 +82,15 @@ export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar, 
           <img
             className={exiting ? 'calendar-img exit' : 'calendar-img'}
             src={calendarImg}
-            alt="?"
+            alt="calendar"
           />
         ) : (
-          <p className="day-text">{POLISH_DAYS[getDayOfWeek(date)]}</p>
+          <p className="day-text">{days[getDayOfWeek(date)]}</p>
         )}
       </div>
 
       <button className="showBtn" onClick={handleReveal}>
-        Odkryj
+        {t.reveal}
       </button>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './Modal.css';
 
 export default function Modal({
@@ -10,73 +10,81 @@ export default function Modal({
   setMinYear,
   setMaxYear,
   isTimeGame,
-  selectedPack,
-  handlePackChange,
   questionCount,
   setQuestionCount,
   showBack = false,
-  onExit
+  onExit,
+  t,
 }) {
   const [localMin, setLocalMin] = useState(minYear);
   const [localMax, setLocalMax] = useState(maxYear);
   const [error, setError] = useState('');
-  
+
+  useEffect(() => {
+    setLocalMin(minYear);
+    setLocalMax(maxYear);
+  }, [minYear, maxYear, isOpen]);
 
   const handleSave = () => {
     if (localMin >= localMax) {
-      setError('Prawy koniec przedziału musi być większy od lewego');
-    } else if (localMin < 1 || localMax > 2100) {
-      setError('Możliwy przedział lat (1 - 2100)');
-    } else {
-      setError('');
-      setMinYear(localMin);
-      setMaxYear(localMax);
-      onClose();
+      setError(t.invalidRange);
+      return;
     }
+
+    if (localMin < 1 || localMax > 2100) {
+      setError(t.allowedRange);
+      return;
+    }
+
+    setError('');
+    setMinYear(localMin);
+    setMaxYear(localMax);
+    onClose();
   };
 
   const handleClose = () => {
-  onClose();
-  if (isTimeGame) {
-    onExit();
-  }
-}
+    onClose();
+    if (isTimeGame) {
+      onExit();
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
     <div className="modal">
       <div className="modal-content">
-        <button className="backBtn" onClick={handleClose}>Wróć</button>
-        <h2>Opcje</h2>
-        <p>Podaj przedział dat</p>
+        {showBack && (
+          <button className="backBtn" onClick={handleClose}>{t.back}</button>
+        )}
+        <h2>{t.options}</h2>
+        <p>{t.dateRange}</p>
         <div className="yearInputBox">
           <input
             type="number"
             value={localMin}
-            onChange={(e) => setLocalMin(parseInt(e.target.value))}
+            onChange={(e) => setLocalMin(parseInt(e.target.value, 10))}
           />
           <span>-</span>
           <input
             type="number"
             value={localMax}
-            onChange={(e) => setLocalMax(parseInt(e.target.value))}
+            onChange={(e) => setLocalMax(parseInt(e.target.value, 10))}
           />
         </div>
-        {
-         isTimeGame ? 
-         <div className="rangeBox">
-            <label htmlFor="rangeInput">Ilość dat:  {questionCount}</label>
+        {isTimeGame && (
+          <div className="rangeBox">
+            <label htmlFor="rangeInput">{t.dateCount}: {questionCount}</label>
             <input
               type="range"
               id="rangeInput"
               min="1"
               max="20"
               value={questionCount}
-              onChange={(e) => setQuestionCount(parseInt(e.target.value))}
+              onChange={(e) => setQuestionCount(parseInt(e.target.value, 10))}
             />
-          </div> 
-          : null
-        }
+          </div>
+        )}
         {error && <p className="error">{error}</p>}
         <button className="saveBtn" onClick={handleSave}>
           {actionName}
