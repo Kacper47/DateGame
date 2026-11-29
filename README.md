@@ -12,25 +12,27 @@ There are many techniques for recognizing the day of the week from a date — fo
 
 The repository has two parts: `frontend/` (React + Vite) and `backend/` (Java 25, Spring Boot, PostgreSQL).
 
-**Frontend**
+**Everything in Docker** (needs only Docker)
 
 ```bash
 git clone https://github.com/Kacper47/DateGame
-cd DateGame/frontend
-npm install
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`.
-
-**Backend and database** (needs only Docker)
-
-```bash
+cd DateGame
 cp .env.example .env   # then set your own DB_PASSWORD and APP_JWT_SECRET
 docker compose up --build
 ```
 
-The API will be available at `http://localhost:8080/api`. Backend tests (they start PostgreSQL in Docker with Testcontainers): `cd backend && ./mvnw test`.
+Open `http://localhost:3000`. nginx serves the React app and forwards `/api` to the backend, so the page and the API share one origin (the login lives in an HttpOnly cookie). Stop with `docker compose down`; the data stays in a Docker volume (`docker compose down -v` deletes it).
+
+**Frontend development** (hot reload; the backend from Docker keeps running on port 8080)
+
+```bash
+cd frontend
+npm install
+npm run dev     # http://localhost:5173, /api is forwarded to localhost:8080
+npm test
+```
+
+**Backend tests** (they start PostgreSQL in Docker with Testcontainers): `cd backend && ./mvnw test`.
 
 The version without the backend is kept on the `basic-static` branch.
 

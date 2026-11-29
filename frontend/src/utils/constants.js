@@ -17,18 +17,18 @@ export const ENGLISH_MONTHS = [
 
 export const POLISH_MONTHS = [
   { name: '', push: 0, fullName: '' },
-  { name: 'sty', push: 5, fullName: 'Styczen' },
+  { name: 'sty', push: 5, fullName: 'Styczeń' },
   { name: 'lut', push: 1, fullName: 'Luty' },
   { name: 'mar', push: 1, fullName: 'Marzec' },
-  { name: 'kwi', push: 4, fullName: 'Kwiecien' },
+  { name: 'kwi', push: 4, fullName: 'Kwiecień' },
   { name: 'maj', push: 6, fullName: 'Maj' },
   { name: 'cze', push: 2, fullName: 'Czerwiec' },
   { name: 'lip', push: 4, fullName: 'Lipiec' },
-  { name: 'sie', push: 0, fullName: 'Sierpien' },
-  { name: 'wrz', push: 3, fullName: 'Wrzesien' },
-  { name: 'paz', push: 5, fullName: 'Pazdziernik' },
+  { name: 'sie', push: 0, fullName: 'Sierpień' },
+  { name: 'wrz', push: 3, fullName: 'Wrzesień' },
+  { name: 'paź', push: 5, fullName: 'Październik' },
   { name: 'lis', push: 1, fullName: 'Listopad' },
-  { name: 'gru', push: 3, fullName: 'Grudzien' },
+  { name: 'gru', push: 3, fullName: 'Grudzień' },
   { name: '', push: 0, fullName: '' },
 ];
 
@@ -43,11 +43,11 @@ export const ENGLISH_DAYS = [
 ];
 
 export const POLISH_DAYS = [
-  'Poniedzialek',
+  'Poniedziałek',
   'Wtorek',
-  'Sroda',
+  'Środa',
   'Czwartek',
-  'Piatek',
+  'Piątek',
   'Sobota',
   'Niedziela',
 ];
@@ -57,60 +57,15 @@ export const WEEKDAY_HEADERS = {
   PL: ['P', 'W', 'S', 'C', 'P', 'S', 'N'],
 };
 
-export const TRANSLATIONS = {
-  EN: {
-    welcome: 'Welcome to DateGame!',
-    chooseMode: 'Choose game mode',
-    training: 'Training',
-    timedGame: 'Timed game',
-    exit: 'Exit',
-    back: 'Back',
-    options: 'Options',
-    dateRange: 'Choose date range',
-    dateCount: 'Date count',
-    save: 'Save',
-    startGame: 'Start game',
-    yourTime: 'Your time',
-    playAgain: 'Play again',
-    return: 'Return',
-    loadingQuestion: 'Loading question...',
-    dateProgress: 'Date',
-    of: 'of',
-    time: 'Time',
-    randomDate: 'Random date',
-    reveal: 'Reveal',
-    drawDateFirst: 'Draw a date first!',
-    datePlaceholder: '[date]',
-    invalidRange: 'End year must be greater than start year',
-    allowedRange: 'Allowed year range: 1 - 2100',
-  },
-  PL: {
-    welcome: 'Witaj w DateGame!',
-    chooseMode: 'Wybierz tryb gry',
-    training: 'Trening',
-    timedGame: 'Gra na czas',
-    exit: 'Wyjdz',
-    back: 'Wroc',
-    options: 'Opcje',
-    dateRange: 'Podaj przedzial dat',
-    dateCount: 'Ilosc dat',
-    save: 'Zapisz',
-    startGame: 'Zacznij gre',
-    yourTime: 'Twoj czas',
-    playAgain: 'Zagraj ponownie',
-    return: 'Powrot',
-    loadingQuestion: 'Ladowanie pytania...',
-    dateProgress: 'Data',
-    of: 'z',
-    time: 'Czas',
-    randomDate: 'Losuj date',
-    reveal: 'Odkryj',
-    drawDateFirst: 'Wylosuj date!',
-    datePlaceholder: '[data]',
-    invalidRange: 'Prawy koniec przedzialu musi byc wiekszy od lewego',
-    allowedRange: 'Mozliwy przedzial lat: 1 - 2100',
-  },
-};
-
 export const MIN_YEAR = 1;
 export const MAX_YEAR = 2100;
+
+/** Ranked ranges: ids as the backend names them. */
+export const RANKED_RANGES = [
+  { id: 'RANGE_2000_2030', from: 2000, to: 2030 },
+  { id: 'RANGE_1950_2050', from: 1950, to: 2050 },
+];
+
+/** Must match GameRules on the backend; used only for texts and the local clock. */
+export const RANKED_QUESTION_COUNT = 7;
+export const WRONG_ANSWER_PENALTY_MS = 20_000;

@@ -8,15 +8,18 @@ import {
   POLISH_MONTHS,
 } from '../../utils/constants';
 import calendarImg from '../../img/calendar.png';
+import { useLanguage } from '../../i18n/LanguageContext';
+
+/** How long the calendar picture flies away before the day shows; matches tearOut in the CSS. */
+const REVEAL_MS = 250;
 
 export default function DateCard({
   minYear,
   maxYear,
   onReveal,
   onResetCalendar,
-  language,
-  t,
 }) {
+  const { language, t } = useLanguage();
   const [date, setDate] = useState(null);
   const [dateInfo, setDateInfo] = useState(t.datePlaceholder);
   const [revealed, setRevealed] = useState(false);
@@ -59,7 +62,7 @@ export default function DateCard({
       setRevealed(true);
       setExiting(false);
       onReveal?.({ date, dayOfWeek });
-    }, 600);
+    }, REVEAL_MS);
   };
 
   return (
@@ -71,6 +74,7 @@ export default function DateCard({
       </p>
 
       <button
+        type="button"
         className="randomBtn"
         onClick={handleRandom}
       >
@@ -89,7 +93,7 @@ export default function DateCard({
         )}
       </div>
 
-      <button className="showBtn" onClick={handleReveal}>
+      <button type="button" className="showBtn" onClick={handleReveal}>
         {t.reveal}
       </button>
     </div>

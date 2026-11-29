@@ -70,7 +70,8 @@ public class GameService {
         QuestionView current = status == GameStatus.IN_PROGRESS
                 ? QuestionView.from(game.currentQuestion().orElse(null))
                 : null;
-        return new GameDetails(game.getId(), game.getDateRange(), status, game.getStartedAt(),
+        return new GameDetails(game.getId(), game.getDateRange(), status, game.getQuestions().size(),
+                game.getStartedAt(),
                 game.getFinishedAt(), GameResult.from(game),
                 game.getQuestions().stream().filter(Question::isAnswered).map(AnsweredQuestion::from).toList(),
                 current);

@@ -14,5 +14,7 @@ app:
   jwt:
     secret: ${APP_JWT_SECRET:}
     ttl: 24h
+  cookie:
+    secure: ${APP_COOKIE_SECURE:false}
   cors:
     allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}

@@ -1,4 +1,4 @@
-# Starts the database and the backend: docker compose up --build
+# Starts the whole app: docker compose up --build, then open http://localhost:3000
 # Needs a .env file next to this one (copy .env.example and fill it in).
 services:
   db:
@@ -25,11 +25,20 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       APP_JWT_SECRET: ${APP_JWT_SECRET:?set APP_JWT_SECRET in .env}
       APP_CORS_ORIGINS: ${APP_CORS_ORIGINS:-http://localhost:5173}
+      # true once the app is served over HTTPS
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
 
 volumes:
   pgdata:

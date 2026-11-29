@@ -5,8 +5,9 @@ import java.time.Duration;
 /** Rules of a ranked game, the same as in the timed mode of the frontend. */
 public final class GameRules {
 
-    public static final int QUESTION_COUNT = 10;
-    public static final Duration WRONG_ANSWER_PENALTY = Duration.ofSeconds(10);
+    public static final int QUESTION_COUNT = 7;
+    /** High enough that guessing quickly never beats answering correctly. */
+    public static final Duration WRONG_ANSWER_PENALTY = Duration.ofSeconds(20);
     /** An unfinished game older than this can no longer be continued. */
     public static final Duration TIMEOUT = Duration.ofMinutes(30);
 

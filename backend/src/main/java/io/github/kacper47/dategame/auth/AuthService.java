@@ -36,8 +36,9 @@ public class AuthService {
         this.dummyHash = passwordEncoder.encode("dummy-password-for-timing");
     }
 
+    /** Creates the account and logs the player in straight away. */
     @Transactional
-    public UserResponse register(RegisterRequest request) {
+    public LoginResult register(RegisterRequest request) {
         if (!fitsBcrypt(request.password())) {
             throw ApiException.badRequest("Password is too long");
         }
@@ -47,22 +48,27 @@ public class AuthService {
         User user = new User(request.username(), passwordEncoder.encode(request.password()),
                 Role.USER, clock.instant());
         try {
-            return UserResponse.from(userRepository.saveAndFlush(user));
+            User saved = userRepository.saveAndFlush(user);
+            return new LoginResult(UserResponse.from(saved), tokenService.issueFor(saved));
         } catch (DataIntegrityViolationException e) {
             // two registrations with the same name at the same moment: the unique index decides
             throw ApiException.conflict("Username is already taken");
         }
     }
 
+    /** Checks the credentials and returns the player together with a fresh access token. */
     @Transactional(readOnly = true)
-    public TokenResponse login(LoginRequest request) {
+    public LoginResult login(LoginRequest request) {
         Optional<User> user = userRepository.findByUsernameIgnoreCase(request.username());
         boolean passwordOk = fitsBcrypt(request.password())
                 && passwordEncoder.matches(request.password(), user.map(User::getPasswordHash).orElse(dummyHash));
         if (user.isEmpty() || !passwordOk) {
             throw ApiException.unauthorized(INVALID_CREDENTIALS);
         }
-        return tokenService.issueFor(user.get());
+        return new LoginResult(UserResponse.from(user.get()), tokenService.issueFor(user.get()));
+    }
+
+    public record LoginResult(UserResponse user, String accessToken) {
     }
 
     private static boolean fitsBcrypt(String password) {

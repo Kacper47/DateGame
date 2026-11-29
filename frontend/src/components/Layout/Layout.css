@@ -1,0 +1,56 @@
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.account {
+  margin-left: auto;
+}
+
+.nav a,
+.account a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.account a:hover,
+.nav a.active,
+.account a.active {
+  color: var(--text);
+}
+
+.account .button-small,
+.account .button-small:hover {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-weight: 600;
+}
+
+.account-name {
+  font-weight: 600;
+}
+
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}

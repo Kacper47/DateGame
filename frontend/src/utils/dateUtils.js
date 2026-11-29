@@ -1,4 +1,4 @@
-import { ENGLISH_MONTHS } from './constants';
+import { ENGLISH_MONTHS, POLISH_MONTHS, RANKED_RANGES } from './constants';
 
 // Gregorian rule: every 4th year is a leap year, except full centuries
 // that are not divisible by 400 (1900 and 2100 are not leap years, 2000 is).
@@ -37,4 +37,20 @@ export function getDayOfWeek({ day, month, year }) {
     pushDayYear--;
   }
   return (day + ENGLISH_MONTHS[month].push + pushDayYear) % 7;
+}
+
+/** "2024-03-15" (an ISO date from the backend) -> { year: 2024, month: 3, day: 15 } */
+export function parseIsoDate(iso) {
+  const [year, month, day] = iso.split('-').map(Number);
+  return { year, month, day };
+}
+
+export function formatDate({ day, month, year }, language) {
+  const months = language === 'PL' ? POLISH_MONTHS : ENGLISH_MONTHS;
+  return `${day} ${months[month].name} ${year}`;
+}
+
+export function rangeLabel(rangeId) {
+  const range = RANKED_RANGES.find((r) => r.id === rangeId);
+  return range ? `${range.from}–${range.to}` : rangeId;
 }

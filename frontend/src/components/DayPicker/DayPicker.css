@@ -1,0 +1,36 @@
+.day-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.day-button {
+  width: 180px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: white;
+}
+
+.day-button:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.day-button.correct {
+  background-color: var(--success);
+  opacity: 1;
+}
+
+.day-button.incorrect {
+  background-color: var(--danger);
+  opacity: 1;
+}
+
+.day-button.faded {
+  opacity: 0.3;
+}

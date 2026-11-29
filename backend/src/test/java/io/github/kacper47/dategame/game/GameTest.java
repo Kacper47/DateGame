@@ -40,7 +40,7 @@ class GameTest {
     }
 
     @Test
-    void finishesAfterTheLastAnswerAndAddsTenSecondsPerWrongAnswer() {
+    void finishesAfterTheLastAnswerAndAddsThePenaltyPerWrongAnswer() {
         Game game = Game.start(player, DateRange.RANGE_1950_2050, DATES, START);
 
         game.answer(1, 2, START.plusSeconds(5));   // correct
@@ -51,7 +51,7 @@ class GameTest {
         assertThat(game.isFinished()).isTrue();
         assertThat(game.getCorrectCount()).isEqualTo(2);
         assertThat(game.getDurationMs()).isEqualTo(20_000);
-        assertThat(game.getFinalTimeMs()).isEqualTo(30_000);
+        assertThat(game.getFinalTimeMs()).isEqualTo(20_000 + GameRules.penaltyMs(1));
     }
 
     @Test

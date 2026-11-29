@@ -5,8 +5,10 @@ import {
   WEEKDAY_HEADERS,
 } from '../../utils/constants';
 import { daysInMonth, getDayOfWeek } from '../../utils/dateUtils';
+import { useLanguage } from '../../i18n/LanguageContext';
 
-export default function Calendar({ date, language }) {
+export default function Calendar({ date }) {
+  const { language } = useLanguage();
   const { day, month, year } = date;
   const months = language === 'PL' ? POLISH_MONTHS : ENGLISH_MONTHS;
   const daysInWeek = WEEKDAY_HEADERS[language];

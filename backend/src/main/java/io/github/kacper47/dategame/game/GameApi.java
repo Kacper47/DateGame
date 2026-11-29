@@ -59,8 +59,8 @@ public final class GameApi {
     }
 
     /** @param currentQuestion only while the game is in progress */
-    public record GameDetails(UUID id, DateRange range, GameStatus status, Instant startedAt, Instant finishedAt,
-                              GameResult result, List<AnsweredQuestion> answered, QuestionView currentQuestion) {
+    public record GameDetails(UUID id, DateRange range, GameStatus status, int questionCount,
+                              Instant startedAt, Instant finishedAt, GameResult result, List<AnsweredQuestion> answered, QuestionView currentQuestion) {
     }
 
     public record GameSummary(UUID id, DateRange range, GameStatus status, Instant startedAt, Instant finishedAt,

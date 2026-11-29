@@ -1,0 +1,39 @@
+.range-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.range-card h3 {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.final-time {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-bottom: 20px;
+}
+
+.result-stats dt {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.result-stats dd {
+  text-align: left;
+}
+
+tr.wrong td {
+  color: var(--danger);
+}

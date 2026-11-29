@@ -26,7 +26,8 @@ public class TokenService {
         this.clock = clock;
     }
 
-    public TokenResponse issueFor(User user) {
+    /** Returns a signed JWT for the player; it travels in the {@link AuthCookies#ACCESS_TOKEN} cookie. */
+    public String issueFor(User user) {
         Instant now = clock.instant();
         Instant expiresAt = now.plus(properties.jwt().ttl());
         JwtClaimsSet claims = JwtClaimsSet.builder()
@@ -38,7 +39,6 @@ public class TokenService {
                 .claim(ROLE_CLAIM, user.getRole().name())
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
-        String token = encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
-        return new TokenResponse(token, "Bearer", properties.jwt().ttl().toSeconds());
+        return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }
 }

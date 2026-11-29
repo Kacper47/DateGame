@@ -1,31 +1,20 @@
 import { describe, it, expect } from 'vitest';
-import { formatTime } from './timer';
+import { formatDuration } from './timer';
 
-describe('formatTime', () => {
-  it('formats zero', () => {
-    expect(formatTime(0)).toBe('0:00');
+describe('formatDuration', () => {
+  it('shows seconds with hundredths below a minute', () => {
+    expect(formatDuration(0)).toBe('0.00 s');
+    expect(formatDuration(8450)).toBe('8.45 s');
+    expect(formatDuration(59999)).toBe('59.99 s');
   });
 
-  it('formats whole seconds', () => {
-    expect(formatTime(1000)).toBe('0:01');
-    expect(formatTime(9000)).toBe('0:09');
-    expect(formatTime(10000)).toBe('0:10');
-    expect(formatTime(59000)).toBe('0:59');
+  it('cuts off, never rounds up', () => {
+    expect(formatDuration(1009)).toBe('1.00 s');
   });
 
-  it('formats whole minutes', () => {
-    expect(formatTime(60000)).toBe('1:00');
-    expect(formatTime(120000)).toBe('2:00');
-  });
-
-  it('formats minutes and seconds', () => {
-    expect(formatTime(61000)).toBe('1:01');
-    expect(formatTime(90000)).toBe('1:30');
-    expect(formatTime(3661000)).toBe('61:01');
-  });
-
-  it('pads seconds below 10 with a leading zero', () => {
-    expect(formatTime(65000)).toBe('1:05');
-    expect(formatTime(609000)).toBe('10:09');
+  it('switches to minutes from 60 seconds', () => {
+    expect(formatDuration(60000)).toBe('1:00.00');
+    expect(formatDuration(83450)).toBe('1:23.45');
+    expect(formatDuration(605070)).toBe('10:05.07');
   });
 });
