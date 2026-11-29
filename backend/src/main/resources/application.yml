@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: dategame
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dategame}
+    username: ${DB_USER:dategame}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:}
+    ttl: 24h
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}

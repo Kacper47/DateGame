@@ -10,14 +10,29 @@ There are many techniques for recognizing the day of the week from a date — fo
 
 ## 🚀 Running locally
 
+The repository has two parts: `frontend/` (React + Vite) and `backend/` (Java 25, Spring Boot, PostgreSQL).
+
+**Frontend**
+
 ```bash
 git clone https://github.com/Kacper47/DateGame
-cd DateGame
+cd DateGame/frontend
 npm install
 npm run dev
 ```
 
 The app will be available at `http://localhost:5173`.
+
+**Backend and database** (needs only Docker)
+
+```bash
+cp .env.example .env   # then set your own DB_PASSWORD and APP_JWT_SECRET
+docker compose up --build
+```
+
+The API will be available at `http://localhost:8080/api`. Backend tests (they start PostgreSQL in Docker with Testcontainers): `cd backend && ./mvnw test`.
+
+The version without the backend is kept on the `basic-static` branch.
 
 ---
 
@@ -34,20 +49,20 @@ React provides:
 
 ## Game Modes
 
-![alt text](src/readme/image.png)
+![alt text](frontend/src/readme/image.png)
 
 ### Training
 The player practices identifying the day of the week on their own. They draw a date, think it over, and then reveal the answer. After revealing, the day of the week is shown along with a full calendar displaying the layout of days for the drawn month and year.
 
-![alt text](src/readme/image-2.png)
-![alt text](src/readme/image-3.png)
+![alt text](frontend/src/readme/image-2.png)
+![alt text](frontend/src/readme/image-3.png)
 
 ### Timed Mode
 The player answers a series of questions against the clock. Each incorrect answer adds a **+10 second** penalty. At the end, the total elapsed time is displayed.
 
-![alt text](src/readme/image-6.png)
-![alt text](src/readme/image-7.png)
-![alt text](src/readme/image-8.png)
+![alt text](frontend/src/readme/image-6.png)
+![alt text](frontend/src/readme/image-7.png)
+![alt text](frontend/src/readme/image-8.png)
 
 ---
 
@@ -56,11 +71,11 @@ The player answers a series of questions against the clock. Each incorrect answe
 Both modes include a settings panel where you can configure:
 - **Year range** – the range of dates from which questions are drawn (1–2100),
 
-![alt text](src/readme/image-4.png)
+![alt text](frontend/src/readme/image-4.png)
 
 - **Number of dates** *(timed mode)* – number of questions per game (1–20),
 
-![alt text](src/readme/image-5.png)
+![alt text](frontend/src/readme/image-5.png)
 
 ---
 

@@ -9,6 +9,12 @@ lerna-debug.log*
 
 node_modules
 dist
+
+# Backend build output
+target
+
+# Local secrets (see .env.example)
+.env
 dist-ssr
 *.local
 
