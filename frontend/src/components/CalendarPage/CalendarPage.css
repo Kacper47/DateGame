@@ -1,0 +1,73 @@
+.calendar-page {
+  --size: 44px;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 2px 0 #e3dccd,
+    0 4px 0 #cfc6b4,
+    var(--shadow);
+  animation: page-drop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  font-family: var(--font-display);
+  user-select: none;
+}
+
+.calendar-page.medium {
+  --size: 36px;
+}
+
+/* the coloured binding with two rings */
+.calendar-page-top {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  height: calc(var(--size) * 0.36);
+  padding: 0 22%;
+  border-radius: 14px 14px 0 0;
+  background: var(--accent);
+}
+
+.calendar-page-top span {
+  width: calc(var(--size) * 0.14);
+  height: calc(var(--size) * 0.36);
+  margin-top: calc(var(--size) * -0.16);
+  border-radius: 999px;
+  background: #3a4560;
+}
+
+.calendar-page-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: calc(var(--size) * 0.32);
+  padding: calc(var(--size) * 0.28) calc(var(--size) * 0.5) calc(var(--size) * 0.32);
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-page-date .month {
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--accent) 55%, var(--ink));
+}
+
+.calendar-page.empty .part {
+  color: #c4bcab;
+}
+
+@keyframes page-drop {
+  0% { opacity: 0; transform: translateY(-14px) rotate(-2deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@media (max-width: 480px) {
+  .calendar-page,
+  .calendar-page.medium {
+    --size: 28px;
+  }
+}

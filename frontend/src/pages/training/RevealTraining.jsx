@@ -14,8 +14,8 @@ export default function RevealTraining({ minYear, maxYear, onYearsChange, onExit
   return (
     <section className="play">
       <div className="play-info">
-        <button type="button" className="link-button" onClick={onExit}>{t.quit}</button>
-        <span>{minYear}–{maxYear}</span>
+        <button type="button" className="link-button" onClick={onExit}>← {t.quit}</button>
+        <span><span className="muted">{t.modeReveal} · </span>{minYear}–{maxYear}</span>
         <button
           type="button"
           className="link-button"

@@ -1,0 +1,52 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.logo-page {
+  display: flex;
+  flex-direction: column;
+  width: 30px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 2px 0 #cfc6b4;
+  transform: rotate(-6deg);
+  transition: transform 0.2s ease;
+}
+
+.logo:hover .logo-page {
+  transform: rotate(0);
+}
+
+.logo-page-top {
+  height: 8px;
+  background: var(--accent);
+}
+
+.logo-page-day {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-text span {
+  color: var(--accent);
+}

@@ -49,6 +49,7 @@ export default function TrainingPage() {
   return (
     <section className="training-setup">
       <h1>{t.trainingTitle}</h1>
+      <p className="muted">{t.homeTrainingText}</p>
       <div className="card settings">
         <YearFields
           fromText={fromText}
@@ -60,16 +61,20 @@ export default function TrainingPage() {
 
         <fieldset className="mode-choice">
           <legend>{t.trainingMode}</legend>
-          <label>
-            <input type="radio" name="mode" checked={mode === 'reveal'} onChange={() => setMode('reveal')} />
-            <strong>{t.modeReveal}</strong>
-            <span className="muted">{t.modeRevealHint}</span>
-          </label>
-          <label>
-            <input type="radio" name="mode" checked={mode === 'timed'} onChange={() => setMode('timed')} />
-            <strong>{t.modeTimed}</strong>
-            <span className="muted">{fill(t.modeTimedHint, { penalty: WRONG_ANSWER_PENALTY_MS / 1000 })}</span>
-          </label>
+          <ModeTile
+            checked={mode === 'reveal'}
+            onChange={() => setMode('reveal')}
+            icon="🗓️"
+            title={t.modeReveal}
+            hint={t.modeRevealHint}
+          />
+          <ModeTile
+            checked={mode === 'timed'}
+            onChange={() => setMode('timed')}
+            icon="⏱️"
+            title={t.modeTimed}
+            hint={fill(t.modeTimedHint, { penalty: WRONG_ANSWER_PENALTY_MS / 1000 })}
+          />
         </fieldset>
 
         {mode === 'timed' && (
@@ -90,5 +95,17 @@ export default function TrainingPage() {
         </button>
       </div>
     </section>
+  );
+}
+
+/** A radio button drawn as a clickable tile. */
+function ModeTile({ checked, onChange, icon, title, hint }) {
+  return (
+    <label className={checked ? 'mode-tile checked' : 'mode-tile'}>
+      <input type="radio" name="mode" checked={checked} onChange={onChange} />
+      <span className="mode-tile-icon" aria-hidden="true">{icon}</span>
+      <strong>{title}</strong>
+      <span className="muted">{hint}</span>
+    </label>
   );
 }

@@ -22,7 +22,7 @@
 }
 
 .language-switch button.active {
-  background: var(--secondary);
-  color: var(--on-secondary);
+  background: var(--accent);
+  color: var(--on-accent);
   cursor: default;
 }

@@ -1,36 +1,92 @@
+.day-picker-wrap {
+  margin-top: 28px;
+}
+
 .day-picker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
 }
 
 .day-button {
-  width: 180px;
-  padding: 10px 20px;
-  font-size: 16px;
-  border: none;
-  border-radius: 10px;
-  background-color: var(--accent);
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.2s ease;
 }
 
-.day-button:disabled {
-  cursor: default;
-  transform: none;
+.day-button kbd {
+  color: var(--text-muted);
+}
+
+.day-button.weekend span {
+  color: #fca5a5;
+}
+
+.day-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.day-button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .day-button.correct {
-  background-color: var(--success);
-  opacity: 1;
+  background: var(--success);
+  border-color: var(--success);
+  animation: pulse 0.4s ease-out;
 }
 
 .day-button.incorrect {
-  background-color: var(--danger);
-  opacity: 1;
+  background: var(--danger);
+  border-color: var(--danger);
+  animation: shake 0.35s ease-in-out;
+}
+
+.day-button.correct span,
+.day-button.incorrect span,
+.day-button.correct kbd,
+.day-button.incorrect kbd {
+  color: #fff;
 }
 
 .day-button.faded {
   opacity: 0.3;
+}
+
+.keyboard-hint {
+  margin-top: 12px;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* phones: four buttons in the first row, three in the second */
+@media (max-width: 600px) {
+  .day-picker {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
 }

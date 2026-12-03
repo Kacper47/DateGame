@@ -34,7 +34,7 @@ export default function Calendar({ date }) {
         {daysInWeek.map((label, i) => (
           <div
             key={`header-${i}`}
-            className={`cell underlined header ${i === 6 ? 'red' : ''}`}
+            className={`cell header ${i === 6 ? 'red' : ''}`}
           >
             {label}
           </div>

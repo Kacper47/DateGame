@@ -69,3 +69,5 @@ export const RANKED_RANGES = [
 /** Must match GameRules on the backend; used only for texts and the local clock. */
 export const RANKED_QUESTION_COUNT = 7;
 export const WRONG_ANSWER_PENALTY_MS = 20_000;
+
+export const MEDALS = ['🥇', '🥈', '🥉'];

@@ -1,53 +1,49 @@
 .calendar-wrapper {
-  margin-top: 0;
   animation: fadeIn 0.25s ease forwards;
 }
 
 .calendar-title {
-  font-size: 25px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
   margin-bottom: 10px;
 }
 
 .calendar-grid {
-  display: flex;
-  flex-wrap: wrap;
-  width: 280px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, 36px);
+  gap: 4px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .cell {
-  width: 40px;
-  height: 40px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.8;
-  font-size: 20px;
-}
-.underlined{
-  border-bottom: 1px solid #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--text);
 }
 
-.header {
-  font-weight: bold;
+.cell.header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
-.red {
-  color: red;
+.cell.red {
+  color: #fca5a5;
 }
 
-.green {
-  background-color: green;
-  color: white;
-  border-radius: 5px;
+.cell.green {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
 }
 
 @keyframes fadeIn {
-    from{
-      opacity: 0;
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
 }

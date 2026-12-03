@@ -1,101 +1,62 @@
 import { useEffect, useState } from 'react';
 import './DateCard.css';
+import CalendarPage from '../CalendarPage/CalendarPage';
 import { getRandomDate, getDayOfWeek } from '../../utils/dateUtils';
-import {
-  ENGLISH_DAYS,
-  ENGLISH_MONTHS,
-  POLISH_DAYS,
-  POLISH_MONTHS,
-} from '../../utils/constants';
-import calendarImg from '../../img/calendar.png';
+import { ENGLISH_DAYS, POLISH_DAYS } from '../../utils/constants';
 import { useLanguage } from '../../i18n/LanguageContext';
 
-/** How long the calendar picture flies away before the day shows; matches tearOut in the CSS. */
-const REVEAL_MS = 250;
-
-export default function DateCard({
-  minYear,
-  maxYear,
-  onReveal,
-  onResetCalendar,
-}) {
+/** Free practice card: draw a date, think, reveal. Space draws, Enter reveals. */
+export default function DateCard({ minYear, maxYear, onReveal, onResetCalendar }) {
   const { language, t } = useLanguage();
   const [date, setDate] = useState(null);
-  const [dateInfo, setDateInfo] = useState(t.datePlaceholder);
   const [revealed, setRevealed] = useState(false);
-  const [exiting, setExiting] = useState(false);
-
-  const months = language === 'PL' ? POLISH_MONTHS : ENGLISH_MONTHS;
   const days = language === 'PL' ? POLISH_DAYS : ENGLISH_DAYS;
 
-  useEffect(() => {
-    if (!date) {
-      setDateInfo(t.datePlaceholder);
-    }
-  }, [date, t.datePlaceholder]);
-
-  function handleAlert() {
-    setDateInfo(t.drawDateFirst);
-
-    setTimeout(() => {
-      setDateInfo(t.datePlaceholder);
-    }, 2000);
-  }
-
-  const handleRandom = () => {
-    const newDate = getRandomDate(minYear, maxYear);
-    setDate(newDate);
-    setDateInfo(t.datePlaceholder);
+  const draw = () => {
+    setDate(getRandomDate(minYear, maxYear));
     setRevealed(false);
     onResetCalendar?.();
   };
 
-  const handleReveal = () => {
-    if (!date) {
-      handleAlert();
-      return;
-    }
-
-    setExiting(true);
-    setTimeout(() => {
-      const dayOfWeek = getDayOfWeek(date);
-      setRevealed(true);
-      setExiting(false);
-      onReveal?.({ date, dayOfWeek });
-    }, REVEAL_MS);
+  const reveal = () => {
+    if (!date || revealed) return;
+    setRevealed(true);
+    onReveal?.({ date, dayOfWeek: getDayOfWeek(date) });
   };
+
+  useEffect(() => {
+    const handleKey = (event) => {
+      if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.key === ' ') {
+        event.preventDefault(); // also stops a focused button from being clicked a second time
+        draw();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        reveal();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  });
 
   return (
     <div className="date-card">
-      <p className="date-text">
-        {date
-          ? `${date.day} ${months[date.month].name} ${date.year}`
-          : dateInfo}
+      <CalendarPage date={date} size="medium" />
+      <p className={revealed ? 'day-answer shown' : 'day-answer'} aria-live="polite">
+        {revealed ? days[getDayOfWeek(date)] : '?'}
       </p>
-
-      <button
-        type="button"
-        className="randomBtn"
-        onClick={handleRandom}
-      >
-        {t.randomDate}
-      </button>
-
-      <div className="image-area">
-        {!revealed ? (
-          <img
-            className={exiting ? 'calendar-img exit' : 'calendar-img'}
-            src={calendarImg}
-            alt="calendar"
-          />
-        ) : (
-          <p className="day-text">{days[getDayOfWeek(date)]}</p>
-        )}
+      <div className="date-card-actions">
+        <div className="date-card-action">
+          <button type="button" className="button secondary" onClick={draw}>{t.randomDate}</button>
+          <kbd className="keyboard-hint">{t.spaceKey}</kbd>
+        </div>
+        <div className="date-card-action">
+          <button type="button" className="button" onClick={reveal} disabled={!date || revealed}>
+            {t.reveal}
+          </button>
+          <kbd className="keyboard-hint">Enter</kbd>
+        </div>
       </div>
-
-      <button type="button" className="showBtn" onClick={handleReveal}>
-        {t.reveal}
-      </button>
     </div>
   );
 }

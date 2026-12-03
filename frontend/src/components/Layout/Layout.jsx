@@ -1,6 +1,7 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { NavLink, Outlet, useNavigate } from 'react-router';
 import './Layout.css';
 import LanguageToggle from '../LanguageToggle/LanguageToggle';
+import Logo from '../Logo/Logo';
 import { useAuth } from '../../auth/AuthContext';
 import { useLanguage } from '../../i18n/LanguageContext';
 
@@ -17,7 +18,7 @@ export default function Layout() {
   return (
     <div className="app">
       <header className="topbar">
-        <Link to="/" className="brand">DateGame</Link>
+        <Logo />
         <nav className="nav">
           <NavLink to="/training">{t.navTraining}</NavLink>
           <NavLink to="/ranked">{t.navRanked}</NavLink>
@@ -26,7 +27,7 @@ export default function Layout() {
         <div className="account">
           {ready && user && (
             <>
-              <NavLink to="/profile" className="account-name">{user.username}</NavLink>
+              <NavLink to="/profile" className="account-name" data-initial={user.username[0].toUpperCase()}>{user.username}</NavLink>
               <button type="button" className="link-button" onClick={handleLogout}>{t.logout}</button>
             </>
           )}

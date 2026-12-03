@@ -7,6 +7,7 @@ import { renderPage } from '../../test/render';
 
 vi.mock('../../api/endpoints', () => ({
   gameApi: { get: vi.fn(), answer: vi.fn(), start: vi.fn() },
+  leaderboardApi: { get: vi.fn().mockResolvedValue({ entries: [] }) },
 }));
 
 const GAME_ID = 'b6c1e7e2-0000-4000-8000-000000000001';
@@ -46,13 +47,13 @@ describe('RankedGamePage', () => {
     const user = userEvent.setup();
     renderPage({ '/ranked/games/:gameId': <RankedGamePage /> }, { initialPath: `/ranked/games/${GAME_ID}` });
 
-    expect(await screen.findByText('15 Mar 2024')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: '15 Mar 2024' })).toBeInTheDocument();
     expect(screen.getByText('Date 1 of 2')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Friday' }));
+    await user.click(screen.getByRole('button', { name: /Friday/ }));
     expect(gameApi.answer).toHaveBeenLastCalledWith(GAME_ID, 1, 5);
 
-    expect(await screen.findByText('1 Jan 2000')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Monday' }));
+    expect(await screen.findByRole('img', { name: '1 Jan 2000' })).toBeInTheDocument();
+    await user.keyboard('1'); // keys 1-7 answer too: 1 = Monday
     expect(gameApi.answer).toHaveBeenLastCalledWith(GAME_ID, 2, 1);
 
     expect(await screen.findByText('Game over')).toBeInTheDocument();

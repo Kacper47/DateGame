@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import './Ranked.css';
+import Countdown from '../../components/Countdown/Countdown';
 import LeaderboardTable from '../../components/LeaderboardTable/LeaderboardTable';
 import { leaderboardApi } from '../../api/endpoints';
 import { useStartGame } from './useStartGame';
@@ -13,22 +14,26 @@ import { rangeLabel } from '../../utils/dateUtils';
 export default function RankedPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const { start, starting, error } = useStartGame();
+  const { start, starting, countdown, error } = useStartGame();
 
   return (
     <section>
-      <h1>{t.rankedTitle}</h1>
-      <p className="lead">
-        <strong>{t.rankedModeClassic}.</strong>{' '}
-        {fill(t.rankedRules, { count: RANKED_QUESTION_COUNT, penalty: WRONG_ANSWER_PENALTY_MS / 1000 })}
-      </p>
+      <div className="ranked-header">
+        <p className="eyebrow">{t.rankedModeClassic}</p>
+        <h1>{t.rankedTitle}</h1>
+        <p className="lead">
+          {fill(t.rankedRules, { count: RANKED_QUESTION_COUNT, penalty: WRONG_ANSWER_PENALTY_MS / 1000 })}
+        </p>
+      </div>
       {error && <p className="error">{errorMessage(error, t)}</p>}
 
       <div className="range-grid">
         {RANKED_RANGES.map((range, i) => (
           <article key={range.id} className="card range-card">
-            <h2>{rangeLabel(range.id)}</h2>
-            <p className="muted">{i === 0 ? t.rangeRecent : t.rangeWide}</p>
+            <div className="range-card-top">
+              <h2>{rangeLabel(range.id)}</h2>
+              <span className="badge">{i === 0 ? t.rangeRecent : t.rangeWide}</span>
+            </div>
             {user ? (
               <button
                 type="button"
@@ -36,17 +41,18 @@ export default function RankedPage() {
                 disabled={starting !== null}
                 onClick={() => start(range.id)}
               >
-                {starting === range.id ? t.starting : t.play}
+                {starting === range.id ? t.starting : `▶ ${t.play}`}
               </button>
             ) : (
               <Link className="button" to="/login" state={{ from: '/ranked' }}>{t.loginToPlay}</Link>
             )}
             <h3>{t.top5}</h3>
             <TopFive range={range.id} />
-            <Link to={`/leaderboard?range=${range.id}`}>{t.fullLeaderboard}</Link>
+            <Link to={`/leaderboard?range=${range.id}`}>{t.fullLeaderboard} →</Link>
           </article>
         ))}
       </div>
+      <Countdown value={countdown} />
     </section>
   );
 }

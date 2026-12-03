@@ -11,6 +11,7 @@ export const TRANSLATIONS = {
     logout: 'Log out',
 
     // home
+    homeEyebrow: 'A game about the calendar',
     homeTitle: 'Guess the day of the week',
     homeIntro: 'You see a date, you pick the weekday. Practise at your own pace or race the clock for a place on the leaderboard.',
     homeTrainingText: 'No account needed. Choose the years, practise freely or against the clock.',
@@ -33,8 +34,7 @@ export const TRANSLATIONS = {
     allowedRange: 'Allowed years: {min}–{max}',
     randomDate: 'Random date',
     reveal: 'Reveal',
-    drawDateFirst: 'Draw a date first!',
-    datePlaceholder: '[date]',
+    spaceKey: 'Space',
     yourTime: 'Your time',
     correctAnswers: 'Correct answers',
     playAgain: 'Play again',
@@ -47,6 +47,8 @@ export const TRANSLATIONS = {
     questionProgress: 'Date {n} of {total}',
     time: 'Time',
     whatDay: 'Which day of the week?',
+    keyboardHint: 'Tip: answer with the keys 1–7',
+    getReady: 'Get ready',
 
     // ranked
     rankedTitle: 'Ranked game',
@@ -62,6 +64,8 @@ export const TRANSLATIONS = {
     noResults: 'No finished games yet. Be the first!',
     loading: 'Loading…',
     gameOver: 'Game over',
+    personalBest: 'Personal best!',
+    rankPlace: '#{rank} on the leaderboard',
     finalTime: 'Final time',
     playingTime: 'Playing time',
     penalties: 'Penalties',
@@ -128,13 +132,14 @@ export const TRANSLATIONS = {
   },
   PL: {
     navTraining: 'Trening',
-    navRanked: 'Ranking',
+    navRanked: 'Gra rankingowa',
     navLeaderboard: 'Tabela wyników',
     navProfile: 'Profil',
     navLogin: 'Zaloguj',
     navRegister: 'Załóż konto',
     logout: 'Wyloguj',
 
+    homeEyebrow: 'Gra z kalendarzem',
     homeTitle: 'Zgadnij dzień tygodnia',
     homeIntro: 'Widzisz datę, wybierasz dzień tygodnia. Ćwicz we własnym tempie albo ścigaj się z czasem o miejsce w tabeli wyników.',
     homeTrainingText: 'Bez konta. Wybierz lata, ćwicz swobodnie albo na czas.',
@@ -156,8 +161,7 @@ export const TRANSLATIONS = {
     allowedRange: 'Dozwolone lata: {min}–{max}',
     randomDate: 'Losuj datę',
     reveal: 'Odkryj',
-    drawDateFirst: 'Najpierw wylosuj datę!',
-    datePlaceholder: '[data]',
+    spaceKey: 'Spacja',
     yourTime: 'Twój czas',
     correctAnswers: 'Poprawne odpowiedzi',
     playAgain: 'Zagraj ponownie',
@@ -169,6 +173,8 @@ export const TRANSLATIONS = {
     questionProgress: 'Data {n} z {total}',
     time: 'Czas',
     whatDay: 'Jaki to dzień tygodnia?',
+    keyboardHint: 'Wskazówka: odpowiadaj klawiszami 1–7',
+    getReady: 'Przygotuj się',
 
     rankedTitle: 'Gra rankingowa',
     rankedModeClassic: 'Klasyczny',
@@ -183,6 +189,8 @@ export const TRANSLATIONS = {
     noResults: 'Nikt jeszcze nie ukończył gry. Bądź pierwszy!',
     loading: 'Ładowanie…',
     gameOver: 'Koniec gry',
+    personalBest: 'Twój rekord!',
+    rankPlace: '#{rank} miejsce w tabeli',
     finalTime: 'Wynik',
     playingTime: 'Czas gry',
     penalties: 'Kary',
@@ -190,7 +198,7 @@ export const TRANSLATIONS = {
     correctAnswer: 'Poprawna odpowiedź',
     gameInactive: 'Tej gry nie można już kontynuować: rozpoczęto nowszą grę albo minęło 30 minut.',
     gameNotFound: 'Nie znaleziono gry.',
-    backToRanked: 'Wróć do rankingu',
+    backToRanked: 'Wróć do gry rankingowej',
 
     leaderboardTitle: 'Tabela wyników',
     periodAll: 'Wszech czasów',

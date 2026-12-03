@@ -21,6 +21,7 @@ export default function ProfilePage() {
 
   return (
     <section>
+      <p className="eyebrow">{t.profileTitle}</p>
       <h1>{user.username}</h1>
       <p className="muted">
         {fill(t.memberSince, { date: new Date(user.createdAt).toLocaleDateString(locale(language)) })}
@@ -94,6 +95,7 @@ function GameHistory() {
 
   return (
     <>
+      <div className="card table-wrap table-card">
       <table className="table">
         <thead>
           <tr>
@@ -110,12 +112,12 @@ function GameHistory() {
             <tr key={game.id}>
               <td>{new Date(game.startedAt).toLocaleString(locale(language), { dateStyle: 'short', timeStyle: 'short' })}</td>
               <td>{rangeLabel(game.range)}</td>
-              <td>{t[`status_${game.status}`]}</td>
+              <td><span className={`status status-${game.status}`}>{t[`status_${game.status}`]}</span></td>
               <td>{game.correctCount ?? '–'}</td>
               <td>{game.finalTimeMs === null ? '–' : formatDuration(game.finalTimeMs)}</td>
               <td>
                 {game.status !== 'ABANDONED' && (
-                  <Link to={`/ranked/games/${game.id}`}>
+                  <Link className={game.status === 'IN_PROGRESS' ? 'button-small' : undefined} to={`/ranked/games/${game.id}`}>
                     {game.status === 'IN_PROGRESS' ? t.continueGame : t.details}
                   </Link>
                 )}
@@ -124,6 +126,7 @@ function GameHistory() {
           ))}
         </tbody>
       </table>
+      </div>
       {data.totalPages > 1 && (
         <div className="pager">
           <button type="button" className="button secondary" disabled={page === 0} onClick={() => setPage(page - 1)}>

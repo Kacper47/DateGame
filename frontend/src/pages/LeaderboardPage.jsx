@@ -34,37 +34,47 @@ export default function LeaderboardPage() {
 
   return (
     <section>
+      <p className="eyebrow">{t.rankedModeClassic}</p>
       <h1>{t.leaderboardTitle}</h1>
-      <p className="muted">{t.rankedModeClassic}</p>
-      <div className="tabs">
-        {RANKED_RANGES.map((r) => (
-          <button
-            key={r.id}
-            type="button"
-            className={r.id === range ? 'tab active' : 'tab'}
-            onClick={() => choose({ range: r.id })}
-          >
-            {rangeLabel(r.id)}
-          </button>
-        ))}
-      </div>
-      <div className="tabs">
-        {PERIODS.map((p) => (
-          <button
-            key={p}
-            type="button"
-            className={p === period ? 'tab active' : 'tab'}
-            onClick={() => choose({ period: p })}
-          >
-            {p === 'ALL' ? t.periodAll : t.periodWeek}
-          </button>
-        ))}
+      <div>
+        <div className="tabs" role="tablist">
+          {RANKED_RANGES.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              role="tab"
+              aria-selected={r.id === range}
+              className={r.id === range ? 'tab active' : 'tab'}
+              onClick={() => choose({ range: r.id })}
+            >
+              {rangeLabel(r.id)}
+            </button>
+          ))}
+        </div>
+        <div className="tabs" role="tablist">
+          {PERIODS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              role="tab"
+              aria-selected={p === period}
+              className={p === period ? 'tab active' : 'tab'}
+              onClick={() => choose({ period: p })}
+            >
+              {p === 'ALL' ? t.periodAll : t.periodWeek}
+            </button>
+          ))}
+        </div>
       </div>
       {period === 'WEEK' && <p className="muted small">{t.weekHint}</p>}
 
       {error && <p className="error">{errorMessage(error, t)}</p>}
       {!error && !data && <p className="muted">{t.loading}</p>}
-      {data && <LeaderboardTable entries={data.entries} />}
+      {data && (
+        <div className="card table-card">
+          <LeaderboardTable entries={data.entries} />
+        </div>
+      )}
     </section>
   );
 }

@@ -1,39 +1,103 @@
+.ranked-header {
+  max-width: 680px;
+}
+
 .range-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
+}
+
+.range-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-card-top h2 {
+  margin: 0;
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.range-card .button {
+  align-self: stretch;
 }
 
 .range-card h3 {
-  margin-top: 12px;
-  font-size: 16px;
+  margin-top: 8px;
   color: var(--text-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.final-time {
-  font-size: 48px;
-  font-weight: 700;
-  margin: 12px 0;
+.range-card > a:last-child {
+  align-self: flex-start;
+  font-size: 14px;
+}
+
+.result-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.badge {
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.badge.gold {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: count-pop 0.6s ease-out;
 }
 
 .result-stats {
   display: grid;
-  grid-template-columns: auto auto;
-  justify-content: center;
-  gap: 4px 16px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.result-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  background: var(--bg);
 }
 
 .result-stats dt {
+  font-size: 13px;
   color: var(--text-muted);
-  text-align: right;
 }
 
 .result-stats dd {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.result .table td,
+.result .table th {
   text-align: left;
 }
 
-tr.wrong td {
+tr.wrong td:nth-child(2) {
   color: var(--danger);
+}
+
+tr.right td:nth-child(2) {
+  color: var(--success);
 }
